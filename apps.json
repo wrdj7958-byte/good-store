@@ -1,0 +1,9 @@
+[
+  {
+    "id": "good-store",
+    "name": "متجر Good",
+    "version": "1.0.0",
+    "size": "15 MB",
+    "apkUrl": "https://example.com/good.apk"
+  }
+]

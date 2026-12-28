@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Studio - لوحة المالك</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    input, button { width: 100%; box-sizing: border-box; margin: 6px 0; padding: 10px; border-radius: 10px; border: 0; }
+    button { background: #38bdf8; color: #082f49; font-weight: bold; cursor: pointer; }
+    pre { background: #1e293b; padding: 12px; border-radius: 12px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Good Studio</h1>
+  <input id="name" placeholder="اسم التطبيق" />
+  <input id="version" placeholder="الإصدار (مثلاً 1.0.0)" />
+  <input id="size" placeholder="الحجم (مثلاً 25 MB)" />
+  <input id="apkUrl" placeholder="رابط APK المباشر (https://...)" />
+  <button onclick="addApp()">إضافة تطبيق</button>
+  <button onclick="downloadJson()">تحميل apps.json</button>
+  <pre id="out">[]</pre>
+  <script>
+    let apps = [];
+    fetch('./apps.json').then(r => r.json()).then(d => { apps = d; render(); }).catch(render);
+    function addApp() {
+      const name = document.getElementById('name').value.trim();
+      if (!name) return;
+      apps.push({
+        id: name.toLowerCase().replace(/\s+/g, '-') + '-' + Date.now(),
+        name,
+        version: document.getElementById('version').value.trim() || '1.0.0',
+        size: document.getElementById('size').value.trim() || '10 MB',
+        apkUrl: document.getElementById('apkUrl').value.trim() || 'https://example.com/app.apk'
+      });
+      render();
+    }
+    function downloadJson() {
+      const blob = new Blob([JSON.stringify(apps, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'apps.json';
+      a.click();
+    }
+    function render() {
+      document.getElementById('out').textContent = JSON.stringify(apps, null, 2);
+    }
+  </script>
+</body>
+</html>
